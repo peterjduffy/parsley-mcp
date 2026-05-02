@@ -1,0 +1,44 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.peterjduffy/parsley-mcp",
+  "title": "Parsley - Buyer Intent Signals",
+  "description": "Query buyer intent signals, MEDDIC qualifications, and lead scores from Parsley.",
+  "repository": {
+    "url": "https://github.com/peterjduffy/parsley-mcp",
+    "source": "github"
+  },
+  "version": "0.1.2",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "@tryparsley/mcp-server",
+      "version": "0.1.2",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "PARSLEY_API_KEY",
+          "description": "Your Parsley API key (starts with pk_live_). Generate one at parsley.id/hub/api-keys",
+          "isRequired": true,
+          "format": "string",
+          "isSecret": true
+        }
+      ]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://www.parsley.id/api/mcp",
+      "headers": [
+        {
+          "name": "X-API-Key",
+          "description": "Your Parsley API key (starts with pk_live_). Generate one at parsley.id/hub/api-keys",
+          "isRequired": true,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}
