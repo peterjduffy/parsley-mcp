@@ -30,6 +30,14 @@ export interface ConversationSummary {
   messageCount: number
   date: string
   topics: string[]
+  hasDiscoveryValues: boolean
+}
+
+export interface DiscoveryValue {
+  fieldId: string
+  label: string
+  value: string
+  capturedAt: string
 }
 
 export interface ConversationDetail {
@@ -63,6 +71,7 @@ export interface ConversationDetail {
     budgetContext: string | null
   } | null
   knowledgeGaps: string[]
+  discoveryValues: DiscoveryValue[]
   date: string
 }
 

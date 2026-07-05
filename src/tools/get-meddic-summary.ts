@@ -1,9 +1,11 @@
 import { z } from "zod"
+import { clientParam } from "../lib/params.js"
 import type { ApiClient } from "../lib/api-client.js"
 import type { MEDDICSummaryResponse } from "../lib/types.js"
 
 export const GetMeddicSummarySchema = z.object({
   days: z.number().min(1).max(365).default(30).describe("Lookback period in days"),
+  client: clientParam,
 })
 
 export type GetMeddicSummaryParams = z.infer<typeof GetMeddicSummarySchema>

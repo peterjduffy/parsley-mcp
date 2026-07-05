@@ -67,18 +67,18 @@ Add to your Cursor MCP settings (`.cursor/mcp.json`):
 
 ## Tools (8)
 
-### Free tier
+### Every account
 
 | Tool                    | Description                                                                                            |
 | ----------------------- | ------------------------------------------------------------------------------------------------------ |
 | `get_analytics_summary` | Dashboard overview - profile views, conversations, lead quality breakdown, top topics, conversion rate |
 
-### Business tier
+### With a paid plan or conversation balance
 
 | Tool                      | Description                                                                            |
 | ------------------------- | -------------------------------------------------------------------------------------- |
 | `get_conversations`       | List recent conversations with filtering by lead quality, intent signal, date range    |
-| `get_conversation_detail` | Full conversation detail - MEDDIC signals with evidence quotes, engagement, enrichment |
+| `get_conversation_detail` | Full conversation detail - MEDDIC signals with evidence quotes, engagement, enrichment, discovery field values |
 | `get_hot_leads`           | Hot and warm leads with MEDDIC evidence - the morning briefing tool                    |
 | `search_by_intent`        | Find conversations by MEDDIC signals, intent score, or topic                           |
 | `get_knowledge_gaps`      | Unanswered chatbot questions grouped by topic and frequency                            |
@@ -103,12 +103,16 @@ Prompts marked "Cross-MCP" work with any CRM that has an MCP server. Connect bot
 
 Tested with: Attio, HubSpot, Salesforce, Copper, Pipedrive.
 
-## Tier gating
+## Access
 
-- **Free plan:** `get_analytics_summary` tool only
-- **Business plan:** All 8 tools + all 5 prompts
+- `get_analytics_summary` runs on every account
+- The other 7 tools and all 5 prompts require a paid plan or conversation balance - every new account gets 100 free starter conversations
 
-Upgrade at [parsley.id/pricing](https://www.parsley.id/pricing).
+See [parsley.id/pricing](https://www.parsley.id/pricing).
+
+## Agencies
+
+Every tool accepts an optional `client` parameter: pass a managed client's org id to query that client's data instead of your own. The API key owner must hold an admin-equivalent membership in the client org - validated server-side, so a key can never reach data its owner couldn't see in the dashboard.
 
 ## Development
 
