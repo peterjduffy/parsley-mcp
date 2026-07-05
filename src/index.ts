@@ -57,7 +57,8 @@ try {
     process.exit(1)
   }
   const me = (await meResponse.json()) as { tier: string }
-  hasBusiness = me.tier === "business" || me.tier === "enterprise"
+  // /api/v1/me returns "paid" | "free"; "business" / "enterprise" are legacy values
+  hasBusiness = me.tier === "paid" || me.tier === "business" || me.tier === "enterprise"
 } catch (err) {
   console.error("Error: Could not connect to Parsley API.", err)
   process.exit(1)
@@ -66,7 +67,7 @@ try {
 // Create MCP server
 const server = new McpServer({
   name: "parsley",
-  version: "0.1.0",
+  version: "0.2.0",
 })
 
 // Helper: wrap tool execution with error handling
@@ -80,7 +81,7 @@ function wrapTool<T>(
         content: [
           {
             type: "text" as const,
-            text: "This tool requires a Parsley Business plan. Upgrade at https://www.parsley.id/pricing",
+            text: "This tool requires a paid plan or conversation balance. See https://www.parsley.id/pricing",
           },
         ],
       }
@@ -110,7 +111,7 @@ server.tool(
 
 server.tool(
   "get_conversation_detail",
-  "Get full details of a single conversation including all MEDDIC signals with evidence quotes, engagement metrics, lead enrichment data, and unanswered questions.",
+  "Get full details of a single conversation including all MEDDIC signals with evidence quotes, engagement metrics, lead enrichment data, unanswered questions, and any owner-configured discovery field values captured during the chat (e.g. company size, current tooling, hiring status).",
   GetConversationDetailSchema.shape,
   wrapTool(executeGetConversationDetail, true)
 )

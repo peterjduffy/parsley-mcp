@@ -1,9 +1,11 @@
 import { z } from "zod"
+import { clientParam } from "../lib/params.js"
 import type { ApiClient } from "../lib/api-client.js"
 import type { ConversationDetail } from "../lib/types.js"
 
 export const GetConversationDetailSchema = z.object({
   conversation_id: z.string().describe("The conversation ID to retrieve"),
+  client: clientParam,
 })
 
 export type GetConversationDetailParams = z.infer<typeof GetConversationDetailSchema>
@@ -99,6 +101,15 @@ export function formatConversationDetail(detail: ConversationDetail): string {
     }
   }
 
+  // Discovery field values (owner-configured intent capture)
+  if (detail.discoveryValues.length > 0) {
+    lines.push("## Discovery Fields")
+    for (const dv of detail.discoveryValues) {
+      lines.push(`- ${dv.label}: ${dv.value}`)
+    }
+    lines.push("")
+  }
+
   // Knowledge gaps
   if (detail.knowledgeGaps.length > 0) {
     lines.push("## Unanswered Questions")
@@ -115,6 +126,8 @@ export async function executeGetConversationDetail(
   client: ApiClient,
   params: GetConversationDetailParams
 ): Promise<string> {
-  const detail = await client.getConversationDetail(params.conversation_id)
+  const detail = await client.getConversationDetail(params.conversation_id, {
+    client: params.client,
+  })
   return formatConversationDetail(detail)
 }

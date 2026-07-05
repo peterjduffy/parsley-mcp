@@ -1,10 +1,12 @@
 import { z } from "zod"
+import { clientParam } from "../lib/params.js"
 import type { ApiClient } from "../lib/api-client.js"
 import type { HotLead } from "../lib/types.js"
 
 export const GetHotLeadsSchema = z.object({
-  days: z.number().min(1).max(90).default(7).describe("Lookback period in days"),
+  days: z.number().min(1).max(365).default(7).describe("Lookback period in days"),
   include_warm: z.boolean().default(true).describe("Include warm leads alongside hot leads"),
+  client: clientParam,
 })
 
 export type GetHotLeadsParams = z.infer<typeof GetHotLeadsSchema>

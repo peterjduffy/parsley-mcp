@@ -1,4 +1,5 @@
 import { z } from "zod"
+import { clientParam } from "../lib/params.js"
 import type { ApiClient } from "../lib/api-client.js"
 import type { ConversationSummary } from "../lib/types.js"
 
@@ -13,6 +14,7 @@ export const GetConversationsSchema = z.object({
     .optional()
     .describe("Filter by intent signal"),
   limit: z.number().min(1).max(50).default(20).describe("Maximum results to return"),
+  client: clientParam,
 })
 
 export type GetConversationsParams = z.infer<typeof GetConversationsSchema>
@@ -34,7 +36,8 @@ export function formatConversations(conversations: ConversationSummary[]): strin
 
     lines.push(`- **${visitor}${company}** [${quality}]`)
     lines.push(`  Date: ${conv.date} | Intent: ${conv.intentSignal} | ${signals}`)
-    lines.push(`  Messages: ${conv.messageCount} | Topics: ${topics}`)
+    const discovery = conv.hasDiscoveryValues ? " | Discovery fields captured" : ""
+    lines.push(`  Messages: ${conv.messageCount} | Topics: ${topics}${discovery}`)
     lines.push(`  ID: ${conv.id}`)
     lines.push("")
   }

@@ -1,4 +1,5 @@
 import { z } from "zod"
+import { clientParam } from "../lib/params.js"
 import type { ApiClient } from "../lib/api-client.js"
 import type { SearchResult } from "../lib/types.js"
 
@@ -19,6 +20,7 @@ export const SearchByIntentSchema = z.object({
   min_intent_score: z.number().min(1).max(5).optional().describe("Minimum intent score (1-5)"),
   topic: z.string().optional().describe("Filter by topic keyword"),
   days: z.number().min(1).max(365).default(30).describe("Lookback period in days"),
+  client: clientParam,
 })
 
 export type SearchByIntentParams = z.infer<typeof SearchByIntentSchema>

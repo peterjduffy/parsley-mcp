@@ -1,4 +1,5 @@
 import { z } from "zod"
+import { clientParam } from "../lib/params.js"
 import type { ApiClient } from "../lib/api-client.js"
 import type { EnrichmentRecord } from "../lib/types.js"
 
@@ -8,6 +9,7 @@ export const GetLeadEnrichmentSchema = z.object({
     .boolean()
     .default(false)
     .describe("Only return conversations where a company was identified"),
+  client: clientParam,
 })
 
 export type GetLeadEnrichmentParams = z.infer<typeof GetLeadEnrichmentSchema>

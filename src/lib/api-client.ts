@@ -60,33 +60,51 @@ export class ApiClient {
     lead_quality?: string
     intent_signal?: string
     limit?: number
+    client?: string
   }): Promise<ConversationSummary[]> {
     const queryParams: Record<string, string> = {}
     if (params.days) queryParams.days = String(params.days)
     if (params.lead_quality) queryParams.lead_quality = params.lead_quality
     if (params.intent_signal) queryParams.intent_signal = params.intent_signal
     if (params.limit) queryParams.limit = String(params.limit)
+    if (params.client) queryParams.client = params.client
 
     return this.request<ConversationSummary[]>("/api/v1/mcp/conversations", queryParams)
   }
 
-  async getConversationDetail(conversationId: string): Promise<ConversationDetail> {
+  async getConversationDetail(
+    conversationId: string,
+    params?: { client?: string }
+  ): Promise<ConversationDetail> {
+    const queryParams: Record<string, string> = {}
+    if (params?.client) queryParams.client = params.client
+
     return this.request<ConversationDetail>(
-      `/api/v1/mcp/conversations/${encodeURIComponent(conversationId)}`
+      `/api/v1/mcp/conversations/${encodeURIComponent(conversationId)}`,
+      queryParams
     )
   }
 
-  async getHotLeads(params: { days?: number; include_warm?: boolean }): Promise<HotLead[]> {
+  async getHotLeads(params: {
+    days?: number
+    include_warm?: boolean
+    client?: string
+  }): Promise<HotLead[]> {
     const queryParams: Record<string, string> = {}
     if (params.days) queryParams.days = String(params.days)
     if (params.include_warm !== undefined) queryParams.include_warm = String(params.include_warm)
+    if (params.client) queryParams.client = params.client
 
     return this.request<HotLead[]>("/api/v1/mcp/hot-leads", queryParams)
   }
 
-  async getAnalyticsSummary(params: { days?: number }): Promise<AnalyticsSummaryResponse> {
+  async getAnalyticsSummary(params: {
+    days?: number
+    client?: string
+  }): Promise<AnalyticsSummaryResponse> {
     const queryParams: Record<string, string> = {}
     if (params.days) queryParams.days = String(params.days)
+    if (params.client) queryParams.client = params.client
 
     return this.request<AnalyticsSummaryResponse>("/api/v1/mcp/analytics", queryParams)
   }
@@ -96,6 +114,7 @@ export class ApiClient {
     min_intent_score?: number
     topic?: string
     days?: number
+    client?: string
   }): Promise<SearchResult[]> {
     const queryParams: Record<string, string> = {}
     if (params.days) queryParams.days = String(params.days)
@@ -104,6 +123,7 @@ export class ApiClient {
     if (params.meddic_signals && params.meddic_signals.length > 0) {
       queryParams.meddic_signals = params.meddic_signals.join(",")
     }
+    if (params.client) queryParams.client = params.client
 
     return this.request<SearchResult[]>("/api/v1/mcp/search", queryParams)
   }
@@ -112,11 +132,13 @@ export class ApiClient {
     days?: number
     topic?: string
     limit?: number
+    client?: string
   }): Promise<KnowledgeGap[]> {
     const queryParams: Record<string, string> = {}
     if (params.days) queryParams.days = String(params.days)
     if (params.topic) queryParams.topic = params.topic
     if (params.limit) queryParams.limit = String(params.limit)
+    if (params.client) queryParams.client = params.client
 
     return this.request<KnowledgeGap[]>("/api/v1/mcp/knowledge-gaps", queryParams)
   }
@@ -124,17 +146,23 @@ export class ApiClient {
   async getLeadEnrichment(params: {
     days?: number
     has_company?: boolean
+    client?: string
   }): Promise<EnrichmentRecord[]> {
     const queryParams: Record<string, string> = {}
     if (params.days) queryParams.days = String(params.days)
     if (params.has_company !== undefined) queryParams.has_company = String(params.has_company)
+    if (params.client) queryParams.client = params.client
 
     return this.request<EnrichmentRecord[]>("/api/v1/mcp/enrichment", queryParams)
   }
 
-  async getMeddicSummary(params: { days?: number }): Promise<MEDDICSummaryResponse> {
+  async getMeddicSummary(params: {
+    days?: number
+    client?: string
+  }): Promise<MEDDICSummaryResponse> {
     const queryParams: Record<string, string> = {}
     if (params.days) queryParams.days = String(params.days)
+    if (params.client) queryParams.client = params.client
 
     return this.request<MEDDICSummaryResponse>("/api/v1/mcp/meddic-summary", queryParams)
   }
