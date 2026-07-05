@@ -5,7 +5,7 @@
   "description": "Parsley MCP Server - buyer intent signals for AI assistants",
   "type": "module",
   "bin": {
-    "parsley-mcp": "./dist/index.js"
+    "parsley-mcp": "dist/index.js"
   },
   "main": "./dist/index.js",
   "files": [
