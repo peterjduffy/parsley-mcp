@@ -73,7 +73,7 @@ Add to your Cursor MCP settings (`.cursor/mcp.json`):
 | ----------------------- | ------------------------------------------------------------------------------------------------------ |
 | `get_analytics_summary` | Dashboard overview - profile views, conversations, lead quality breakdown, top topics, conversion rate |
 
-### With a paid plan or conversation balance
+### With conversation balance
 
 | Tool                      | Description                                                                            |
 | ------------------------- | -------------------------------------------------------------------------------------- |
@@ -106,7 +106,7 @@ Tested with: Attio, HubSpot, Salesforce, Copper, Pipedrive.
 ## Access
 
 - `get_analytics_summary` runs on every account
-- The other 7 tools and all 5 prompts require a paid plan or conversation balance - every new account gets 100 free starter conversations
+- The other 7 tools and all 5 prompts require conversation balance - every new account gets 10 free conversations, then it is 25¢ each
 
 See [parsley.id/pricing](https://www.parsley.id/pricing).
 

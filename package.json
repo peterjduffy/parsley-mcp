@@ -1,6 +1,6 @@
 {
   "name": "@tryparsley/mcp-server",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "mcpName": "io.github.peterjduffy/parsley-mcp",
   "description": "Parsley MCP Server - buyer intent signals for AI assistants",
   "type": "module",
