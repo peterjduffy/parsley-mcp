@@ -67,7 +67,7 @@ try {
 // Create MCP server
 const server = new McpServer({
   name: "parsley",
-  version: "0.2.0",
+  version: "0.2.1",
 })
 
 // Helper: wrap tool execution with error handling
@@ -81,7 +81,7 @@ function wrapTool<T>(
         content: [
           {
             type: "text" as const,
-            text: "This tool requires a paid plan or conversation balance. See https://www.parsley.id/pricing",
+            text: "This tool needs conversation balance. Top up at https://www.parsley.id/pricing to access it.",
           },
         ],
       }

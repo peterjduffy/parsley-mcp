@@ -24,7 +24,7 @@ export function registerPrompts(server: McpServer, hasBusiness: boolean) {
               role: "user" as const,
               content: {
                 type: "text" as const,
-                text: "This prompt requires a paid plan or conversation balance. See https://www.parsley.id/pricing",
+                text: "This prompt needs conversation balance. Top up at https://www.parsley.id/pricing to access it.",
               },
             },
           ],
@@ -76,7 +76,7 @@ End with a prioritised action list: who to contact first and why, based on lead 
               role: "user" as const,
               content: {
                 type: "text" as const,
-                text: "This prompt requires a paid plan or conversation balance. See https://www.parsley.id/pricing",
+                text: "This prompt needs conversation balance. Top up at https://www.parsley.id/pricing to access it.",
               },
             },
           ],
@@ -127,7 +127,7 @@ If no CRM MCP is connected, explain that this prompt requires both Parsley and a
               role: "user" as const,
               content: {
                 type: "text" as const,
-                text: "This prompt requires a paid plan or conversation balance. See https://www.parsley.id/pricing",
+                text: "This prompt needs conversation balance. Top up at https://www.parsley.id/pricing to access it.",
               },
             },
           ],
@@ -185,7 +185,7 @@ Format as a coaching brief:
               role: "user" as const,
               content: {
                 type: "text" as const,
-                text: "This prompt requires a paid plan or conversation balance. See https://www.parsley.id/pricing",
+                text: "This prompt needs conversation balance. Top up at https://www.parsley.id/pricing to access it.",
               },
             },
           ],
@@ -233,7 +233,7 @@ Prioritise by frequency - the most-asked unanswered questions first. For each su
               role: "user" as const,
               content: {
                 type: "text" as const,
-                text: "This prompt requires a paid plan or conversation balance. See https://www.parsley.id/pricing",
+                text: "This prompt needs conversation balance. Top up at https://www.parsley.id/pricing to access it.",
               },
             },
           ],
