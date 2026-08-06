@@ -101,60 +101,106 @@ function wrapTool<T>(
 }
 
 // Register tools
+//
+// Every tool is a read-only GET against the Parsley API, scoped to the caller's
+// own org - nothing is mutated and no third-party service is reached, so the
+// domain is closed. Titles and annotations are required by the Claude
+// connectors directory; keep them in sync with parsley's app/api/mcp/route.ts.
+const READ_ONLY = { readOnlyHint: true, openWorldHint: false } as const
 
-server.tool(
+server.registerTool(
   "get_conversations",
-  "List recent chatbot conversations with filtering by lead quality, intent signal, and date range. Returns visitor info, lead quality, intent signals, MEDDIC signal count, and topics.",
-  GetConversationsSchema.shape,
+  {
+    title: "List conversations",
+    description:
+      "List recent chatbot conversations with filtering by lead quality, intent signal, and date range. Returns visitor info, lead quality, intent signals, MEDDIC signal count, and topics.",
+    inputSchema: GetConversationsSchema.shape,
+    annotations: READ_ONLY,
+  },
   wrapTool(executeGetConversations, true)
 )
 
-server.tool(
+server.registerTool(
   "get_conversation_detail",
-  "Get full details of a single conversation including all MEDDIC signals with evidence quotes, engagement metrics, lead enrichment data, unanswered questions, and any owner-configured discovery field values captured during the chat (e.g. company size, current tooling, hiring status).",
-  GetConversationDetailSchema.shape,
+  {
+    title: "Get conversation detail",
+    description:
+      "Get full details of a single conversation including all MEDDIC signals with evidence quotes, engagement metrics, lead enrichment data, unanswered questions, and any owner-configured discovery field values captured during the chat (e.g. company size, current tooling, hiring status).",
+    inputSchema: GetConversationDetailSchema.shape,
+    annotations: READ_ONLY,
+  },
   wrapTool(executeGetConversationDetail, true)
 )
 
-server.tool(
+server.registerTool(
   "get_hot_leads",
-  "Get all hot and warm leads with MEDDIC evidence. The morning briefing tool - shows who is showing buying intent and what they asked about.",
-  GetHotLeadsSchema.shape,
+  {
+    title: "Get hot leads",
+    description:
+      "Get all hot and warm leads with MEDDIC evidence. The morning briefing tool - shows who is showing buying intent and what they asked about.",
+    inputSchema: GetHotLeadsSchema.shape,
+    annotations: READ_ONLY,
+  },
   wrapTool(executeGetHotLeads, true)
 )
 
-server.tool(
+server.registerTool(
   "get_analytics_summary",
-  "Dashboard-level overview: profile views, conversation counts, lead quality breakdown, top topics, conversion rate, and knowledge gap rate.",
-  GetAnalyticsSummarySchema.shape,
+  {
+    title: "Get analytics summary",
+    description:
+      "Dashboard-level overview: profile views, conversation counts, lead quality breakdown, top topics, conversion rate, and knowledge gap rate.",
+    inputSchema: GetAnalyticsSummarySchema.shape,
+    annotations: READ_ONLY,
+  },
   wrapTool(executeGetAnalyticsSummary, false) // Free tier has access
 )
 
-server.tool(
+server.registerTool(
   "search_by_intent",
-  "Find conversations matching specific intent criteria: MEDDIC signals, minimum intent score, and topic. Returns matching conversations with relevance context.",
-  SearchByIntentSchema.shape,
+  {
+    title: "Search by intent",
+    description:
+      "Find conversations matching specific intent criteria: MEDDIC signals, minimum intent score, and topic. Returns matching conversations with relevance context.",
+    inputSchema: SearchByIntentSchema.shape,
+    annotations: READ_ONLY,
+  },
   wrapTool(executeSearchByIntent, true)
 )
 
-server.tool(
+server.registerTool(
   "get_knowledge_gaps",
-  "Surface unanswered questions from chatbot conversations, grouped by topic and sorted by frequency. Content strategy gold - shows what visitors are asking that you can't answer yet.",
-  GetKnowledgeGapsSchema.shape,
+  {
+    title: "Get knowledge gaps",
+    description:
+      "Surface unanswered questions from chatbot conversations, grouped by topic and sorted by frequency. Content strategy gold - shows what visitors are asking that you can't answer yet.",
+    inputSchema: GetKnowledgeGapsSchema.shape,
+    annotations: READ_ONLY,
+  },
   wrapTool(executeGetKnowledgeGaps, true)
 )
 
-server.tool(
+server.registerTool(
   "get_lead_enrichment",
-  "Get extracted company, role, timeline, and budget context from conversations. Filter to conversations with identified companies.",
-  GetLeadEnrichmentSchema.shape,
+  {
+    title: "Get lead enrichment",
+    description:
+      "Get extracted company, role, timeline, and budget context from conversations. Filter to conversations with identified companies.",
+    inputSchema: GetLeadEnrichmentSchema.shape,
+    annotations: READ_ONLY,
+  },
   wrapTool(executeGetLeadEnrichment, true)
 )
 
-server.tool(
+server.registerTool(
   "get_meddic_summary",
-  "Aggregate MEDDIC signal distribution across all conversations. Shows per-signal counts, percentages, top signal combinations, and total qualified leads (2+ signals).",
-  GetMeddicSummarySchema.shape,
+  {
+    title: "Get MEDDIC summary",
+    description:
+      "Aggregate MEDDIC signal distribution across all conversations. Shows per-signal counts, percentages, top signal combinations, and total qualified leads (2+ signals).",
+    inputSchema: GetMeddicSummarySchema.shape,
+    annotations: READ_ONLY,
+  },
   wrapTool(executeGetMeddicSummary, true)
 )
 
